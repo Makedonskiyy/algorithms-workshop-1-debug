@@ -10,45 +10,45 @@
 // ============================================================
 
 const userName = "Алекс"
-const taskGoal = 5           // сколько заданий планировали за сессию
-const doneTasks = 3          // сколько заданий реально выполнили
+const taskGoal = 5          // сколько заданий планировали за сессию
+const doneTasks = 3         // сколько заданий реально выполнили
 const minutesPerTask = 25    // минут на одно задание
 const bonusMinutes = "10"    // бонусные минуты (приходят из настроек)
 
 // 1. Приветствие
-console.log(`Привет, ${userNam}! Подводим итоги сессии.`)
+console.log(`Привет, ${userName}! Подводим итоги сессии.`)
 
 // 2. Первая буква имени
-console.log(`Первая буква имени: ${userName[1]}`)
+console.log(`Первая буква имени: ${userName[0]}`)
 
 // 3. Список выполненных заданий
-for (let i = 1; i < doneTasks; i++ {
+for (let i = 1; i <= doneTasks; i++) {
   console.log(`Задание ${i} — выполнено`)
 }
 
 // 4. Сколько заданий осталось до цели
-const remaining = doneTasks - taskGoal
+const remaining = taskGoal - doneTasks
 console.log(`До цели осталось: ${remaining}`)
 
 // 5. Потрачено времени (с учётом бонуса)
 const totalMinutes = doneTasks * minutesPerTask
-console.log(`Потрачено минут с бонусом: ${totalMinutes + bonusMinutes}`)
+console.log(`Потрачено минут с бонусом: ${totalMinutes + Number(bonusMinutes)}`)
 
 // 6. Прогресс в процентах
-const percent = doneTasks / taskGoal
+const percent = (doneTasks / taskGoal) * 100
 console.log(`Прогресс: ${percent}%`)
 
 // 7. Чётность числа заданий
-if (doneTasks % 2 === 1) {
+if (doneTasks % 2 === 0) {
   console.log("Чётное число заданий")
 } else {
   console.log("Нечётное число заданий")
 }
 
 // 8. Мотивация по прогрессу
-if (doneTasks >= taskGoal) {
+if (doneTasks === taskGoal) {
   console.log("Цель достигнута!")
-} else if (doneTasks >= taskGoal / 2) {
+} else if (doneTasks > taskGoal / 2) {
   console.log("Больше половины — отличный темп!")
 } else {
   console.log("Хорошее начало, продолжай!")
